@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "HUNTING BUDDY",
+    "slug": "hunting-buddy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "huntingbuddy",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.huntingbuddy.app"
+    },
+    "android": {
+      "package": "com.huntingbuddy.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#18251C"
+      }
+    }
+  }
+}

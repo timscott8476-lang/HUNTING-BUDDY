@@ -1,1 +1,33 @@
-ubuntu-latest
+name: Mobile app checks
+
+on:
+  push:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build.yml"
+  pull_request:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+jobs:
+  expo-export:
+    name: Export Android and iOS bundles
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Export Android and iOS bundles
+        run: npm run check
